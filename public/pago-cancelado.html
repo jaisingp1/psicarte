@@ -7,11 +7,13 @@
     <title>Pago Cancelado - Centro Integral PsicArte</title>
     <meta name="description"
         content="Información sobre la cancelación de la solicitud de pago en el Centro Integral PsicArte.">
+    <link rel="icon" type="image/webp" href="images/logo-original.webp">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 
 <body>
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
     <!-- Navigation Header -->
     <header>
@@ -20,56 +22,59 @@
                 <img id="nav-logo" src="images/logo_light.png" alt="PsicArte Logo">
             </a>
 
-            <nav>
-                <ul class="nav-links">
+            <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="primary-nav-links">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <nav aria-label="Navegación principal">
+                <ul class="nav-links" id="primary-nav-links">
                     <li><a href="index.html#inicio">Inicio</a></li>
                     <li><a href="nosotros.html">Nosotros</a></li>
                     <li><a href="index.html#servicios">Servicios</a></li>
-                    <li><a href="index.html#calendario">Comunidad</a></li>
                     <li><a href="index.html#agendamiento">Agendar Hora</a></li>
+                    <li><a href="index.html#calendario">Comunidad</a></li>
                 </ul>
 
                 <div class="nav-actions">
-                    <button class="btn-icon" id="theme-toggle" title="Cambiar tema">
+                    <button type="button" class="btn-icon" id="theme-toggle" title="Cambiar tema" aria-label="Cambiar tema">
                         <i class="fa-solid fa-moon"></i>
                     </button>
+                    <a id="standalone-auth-link" href="acceso.html" class="btn-secondary">Acceder</a>
                 </div>
             </nav>
         </div>
     </header>
 
     <!-- Main Content -->
-    <main>
-        <section class="info-section" style="max-width: 650px; margin: 40px auto; padding: 0 20px;">
-            <div class="card" style="text-align: center; padding: 40px 30px;">
-                <div style="margin-bottom: 20px;">
-                    <i class="fa-solid fa-circle-xmark" style="font-size: 4rem; color: var(--color-error);"></i>
+    <main id="main-content">
+        <section class="info-section payment-status-section">
+            <div class="card payment-status-card">
+                <div class="payment-icon-badge is-error" aria-hidden="true">
+                    <i class="fa-solid fa-circle-xmark"></i>
                 </div>
-                <h2 style="font-size: 1.8rem; margin-bottom: 12px; color: var(--text-primary);">Pago No Completado</h2>
-                <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 24px;">
+                <h2 class="payment-status-title">Pago No Completado</h2>
+                <p class="payment-status-lead">
                     El proceso de pago fue cancelado o no se completó en la pasarela Khipu. No se ha realizado ningún
                     cobro a tu cuenta bancaria.
                 </p>
 
-                <div
-                    style="background: var(--bg-secondary); border-radius: var(--radius-md); padding: 18px; margin-bottom: 30px; text-align: left;">
-                    <p style="font-size: 0.95rem; color: var(--text-primary); margin-bottom: 8px;">
-                        <i class="fa-solid fa-circle-info" style="color: var(--color-info); margin-right: 8px;"></i>
-                        <strong>¿Qué ocurre con tu hora?</strong>
-                    </p>
-                    <p style="font-size: 0.9rem; color: var(--text-secondary); margin: 0; line-height: 1.5;">
+                <div class="payment-details-box">
+                    <h3>
+                        <i class="fa-solid fa-circle-info"></i>
+                        ¿Qué ocurre con tu hora?
+                    </h3>
+                    <p class="mv-card-body">
                         La solicitud pendiente se liberará automáticamente para que puedas seleccionar nuevamente el
                         horario de tu preferencia cuando lo desees.
                     </p>
                 </div>
 
-                <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
-                    <a href="index.html#agendamiento" class="btn-primary"
-                        style="padding: 12px 24px; text-decoration: none;">
-                        <i class="fa-solid fa-rotate-right" style="margin-right: 8px;"></i>Reintentar Agendamiento
+                <div class="payment-actions">
+                    <a href="index.html#agendamiento" class="btn-primary">
+                        <i class="fa-solid fa-rotate-right"></i> Reintentar Agendamiento
                     </a>
-                    <a href="index.html" class="btn-secondary" style="padding: 12px 24px; text-decoration: none;">
-                        <i class="fa-solid fa-house" style="margin-right: 8px;"></i>Volver al Inicio
+                    <a href="index.html" class="btn-secondary">
+                        <i class="fa-solid fa-house"></i> Volver al Inicio
                     </a>
                 </div>
             </div>
@@ -90,22 +95,20 @@
                     <li><a href="index.html#inicio">Inicio</a></li>
                     <li><a href="nosotros.html">Nosotros</a></li>
                     <li><a href="index.html#servicios">Servicios</a></li>
-                    <li><a href="index.html#calendario">Actividades</a></li>
                     <li><a href="index.html#agendamiento">Reservar Hora</a></li>
+                    <li><a href="index.html#calendario">Actividades</a></li>
                 </ul>
             </div>
             <div class="footer-contact">
                 <h4>Contacto</h4>
-                <p><i class="fa-solid fa-envelope" style="color: var(--color-gold);"></i> <span
+                <p><i class="fa-solid fa-envelope"></i> <span
                         id="contact-email">contacto@centropsicarte.cl</span></p>
-                <p><i class="fa-solid fa-phone" style="color: var(--color-gold);"></i> <span
+                <p><i class="fa-solid fa-phone"></i> <span
                         id="contact-phone">+56961676706</span></p>
-                <p><i class="fa-solid fa-location-dot" style="color: var(--color-gold);"></i> Modalidad Online y
+                <p><i class="fa-solid fa-location-dot"></i> Modalidad Online y
                     Presencial</p>
-                <p id="contact-address-row" hidden><i class="fa-solid fa-location-dot"
-                        style="color: var(--color-gold);"></i> <span id="contact-address"></span></p>
-                <p id="contact-instagram-row" hidden><i class="fa-brands fa-instagram"
-                        style="color: var(--color-gold);"></i> <a id="contact-instagram" target="_blank"
+                <p id="contact-address-row" hidden><i class="fa-solid fa-location-dot"></i> <span id="contact-address"></span></p>
+                <p id="contact-instagram-row" hidden><i class="fa-brands fa-instagram"></i> <a id="contact-instagram" target="_blank"
                         rel="noopener noreferrer"></a></p>
             </div>
         </div>

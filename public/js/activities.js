@@ -145,12 +145,11 @@ function renderActivities() {
         list.innerHTML += `
             <div class="activity-item">
                 <div class="activity-info">
-                    <h5>${act.title}</h5>
-                    <p><i class="fa-solid fa-calendar-day"></i> ${formattedDate} | <i class="fa-solid fa-clock"></i> ${act.time}</p>
-                    <p><i class="fa-solid fa-location-dot"></i> ${act.location}</p>
-                    <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 5px;">${act.desc}</p>
-                    ${capacityBadge}
-                    ${enrollBtn}
+                    <h5>${escapeArticleText(act.title)}</h5>
+                    <p><i class="fa-solid fa-calendar-day"></i> ${formattedDate} &nbsp;|&nbsp; <i class="fa-solid fa-clock"></i> ${escapeArticleText(act.time)}</p>
+                    <p><i class="fa-solid fa-location-dot"></i> ${escapeArticleText(act.location)}</p>
+                    <p class="activity-desc-text">${escapeArticleText(act.desc)}</p>
+                    ${(capacityBadge || enrollBtn) ? `<div class="activity-actions-row">${capacityBadge}${enrollBtn}</div>` : ''}
                 </div>
             </div>
         `;
@@ -355,13 +354,12 @@ async function renderPublicArticles() {
 
         const cardsHtml = articles.slice(0, 3).map(article => `
             <article class="article-card">
-                <p class="article-date">${new Date(article.published_at || article.created_at).toLocaleDateString('es-CL')}</p>
+                <p class="article-date"><i class="fa-regular fa-calendar"></i> ${new Date(article.published_at || article.created_at).toLocaleDateString('es-CL')}</p>
                 <h4>${escapeArticleText(article.title)}</h4>
                 <p class="article-summary">${escapeArticleText(article.summary)}</p>
-                <details>
-                    <summary>Leer artículo</summary>
-                    <p class="article-body">${escapeArticleText(article.body)}</p>
-                </details>
+                <button type="button" class="btn-readmore" onclick="openArticleModal('${escapeArticleText(String(article.id))}')">
+                    Leer artículo <i class="fa-solid fa-arrow-right"></i>
+                </button>
             </article>
         `).join('');
 
@@ -373,6 +371,36 @@ async function renderPublicArticles() {
         if (list) list.innerHTML = '<p class="article-empty">No se pudieron cargar las noticias. Intenta nuevamente más tarde.</p>';
         if (homeSection) homeSection.style.display = 'none';
     }
+}
+
+function openArticleModal(articleId) {
+    const article = (state.articles || []).find(a => String(a.id) === String(articleId));
+    const modal = document.getElementById('article-reader-modal');
+    if (!article || !modal) return;
+
+    const titleEl = document.getElementById('article-modal-title');
+    const dateEl = document.getElementById('article-modal-date');
+    const summaryEl = document.getElementById('article-modal-summary');
+    const bodyEl = document.getElementById('article-modal-body');
+
+    if (titleEl) titleEl.textContent = article.title || 'Artículo';
+    if (dateEl) dateEl.textContent = new Date(article.published_at || article.created_at).toLocaleDateString('es-CL', {
+        year: 'numeric', month: 'long', day: 'numeric'
+    });
+    if (summaryEl) {
+        summaryEl.textContent = article.summary || '';
+        summaryEl.style.display = article.summary ? 'block' : 'none';
+    }
+    if (bodyEl) bodyEl.textContent = article.body || '';
+
+    modal.classList.add('active');
+    const closeBtn = modal.querySelector('.modal-close');
+    if (closeBtn) closeBtn.focus();
+}
+
+function closeArticleModal() {
+    const modal = document.getElementById('article-reader-modal');
+    if (modal) modal.classList.remove('active');
 }
 
 async function renderArticleSubmissions() {

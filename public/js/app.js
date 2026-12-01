@@ -56,77 +56,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 });
 
 // ----------------------------------------------------
-// SERVICE EDIT MODE (overrides addService from dashboard.js)
-// ----------------------------------------------------
-const originalAddService = addService;
-addService = async function (e) {
-    e.preventDefault();
-
-    if (editingServiceId) {
-        const provId = document.getElementById("adm-serv-provider").value;
-        const name = document.getElementById("adm-serv-name").value;
-        const price = Number(document.getElementById("adm-serv-price").value);
-        const duration = Number(document.getElementById("adm-serv-duration").value);
-        const roomId = document.getElementById("adm-serv-room").value || null;
-        const existingService = state.providers
-            .find(provider => provider.id === provId)?.services
-            .find(service => service.id === editingServiceId);
-        const serviceType = roomId
-            ? (state.rooms.find(r => r.id === roomId)?.type || existingService?.type || 'Presencial')
-            : (existingService?.type || 'Virtual');
-        const allowReschedule = document.getElementById("adm-serv-allow-reschedule").checked;
-        const maxReschedules = Number(document.getElementById("adm-serv-max-reschedules").value) || 1;
-
-        let agendaConfig;
-        try {
-            agendaConfig = collectServiceAgendaConfig();
-        } catch (error) {
-            showToast(error.message, "error");
-            return;
-        }
-
-        try {
-            const res = await fetch('/api/services', {
-                method: 'POST',
-                headers: getAuthHeaders(),
-                body: JSON.stringify({
-                    id: editingServiceId, providerId: provId, name, price, duration,
-                    type: serviceType, roomId,
-                    allowReschedule, maxReschedules,
-                    agendaConfig
-                })
-            });
-            const result = await res.json();
-            if (res.ok) {
-                showToast(result.message || "Servicio y horarios actualizados correctamente.", "success");
-                editingServiceId = null;
-                document.getElementById("admin-service-form").reset();
-                setServiceScheduleEditable(true);
-                resetAgendaTimeRanges();
-                document.querySelectorAll('.agenda-weekday-check').forEach(input => { input.checked = false; });
-                document.getElementById("adm-serv-allow-reschedule").checked = true;
-                document.getElementById("adm-serv-max-reschedules").value = "1";
-                document.getElementById("adm-serv-max-reschedules-container").style.display = "block";
-                document.getElementById("recurrence-config").style.display = "none";
-                document.getElementById("single-date-config").style.display = "block";
-                const submitBtn = document.querySelector("#admin-service-form button[type='submit']");
-                if (submitBtn) submitBtn.innerHTML = 'Añadir Servicio';
-                await loadAllData();
-                renderDashboardPanes();
-                renderServicesSection();
-            } else {
-                showToast(result.error || "No se pudo actualizar el servicio.", "error");
-            }
-        } catch {
-            showToast("Error al actualizar servicio.", "error");
-        }
-        return;
-    }
-
-    originalAddService(e);
-};
-
-// ----------------------------------------------------
 // ADMIN BOOKING MODE (overrides goToStep and processPayment)
 // ----------------------------------------------------
 function initAdminBookingMode() {
@@ -137,7 +66,7 @@ function initAdminBookingMode() {
     if (widget) {
         const banner = document.createElement('div');
         banner.id = 'admin-booking-banner';
-        banner.style.cssText = 'background: var(--color-info); color: var(--color-accent-text); padding: 12px 20px; border-radius: var(--radius-sm); margin-bottom: 20px; display: flex; align-items: center; gap: 10px;';
+        banner.className = 'admin-booking-banner';
         banner.innerHTML = '<i class="fa-solid fa-user-shield"></i> <strong>Modo Administrador:</strong> Estás creando una reserva para un cliente. El pago se omitirá automáticamente.';
         widget.insertBefore(banner, widget.firstChild);
     }

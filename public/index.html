@@ -7,6 +7,7 @@
     <title>Centro Integral PsicArte - Bienestar, Psicología y Arte</title>
     <meta name="description"
         content="Centro integral de psicología, talleres, capacitaciones y artes escénicas. Acompañamos procesos de salud mental, desarrollo y expresión.">
+    <link rel="icon" type="image/webp" href="images/logo-original.webp">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Khipu Inside Web SDK -->
@@ -14,56 +15,58 @@
 </head>
 
 <body>
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
     <!-- Customizable Pop-up notice -->
-    <div id="announcement-popup" class="popup-overlay">
+    <div id="announcement-popup" class="popup-overlay" role="dialog" aria-modal="true" aria-labelledby="popup-title">
         <div class="popup-content">
-            <button class="popup-close-btn" onclick="closePopup()"><i class="fa-solid fa-xmark"></i></button>
+            <button type="button" class="popup-close-btn" onclick="closePopup()" aria-label="Cerrar aviso"><i class="fa-solid fa-xmark"></i></button>
             <div id="popup-title" class="popup-title">Aviso Importante</div>
             <div id="popup-body" class="popup-text">
                 El centro permanecerá cerrado los días festivos. Agradecemos su comprensión.
             </div>
-            <button class="btn-primary" style="width: 100%" onclick="closePopup()">Entendido</button>
+            <button type="button" class="btn-primary popup-confirm-btn" onclick="closePopup()">Entendido</button>
         </div>
     </div>
 
     <!-- Announcement Top Banner -->
     <div id="announcement-banner">
         <span id="banner-text">¡Inscripciones abiertas para nuevos talleres de teatro y yoga!</span>
-        <button class="close-banner" onclick="closeBanner()"><i class="fa-solid fa-xmark"></i></button>
+        <button type="button" class="close-banner" onclick="closeBanner()" aria-label="Cerrar anuncio"><i class="fa-solid fa-xmark"></i></button>
     </div>
 
     <!-- Navigation Header -->
     <header>
         <div class="header-container">
-            <a href="#" class="logo-container" id="logo-link">
-                <!-- Fallback src, will be changed programmatically -->
+            <a href="#inicio" class="logo-container" id="logo-link">
                 <img id="nav-logo" src="images/logo_light.png" alt="PsicArte Logo">
             </a>
 
-            <nav>
-                <ul class="nav-links">
-                    <li><a href="#inicio">Inicio</a></li>
+            <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="primary-nav-links">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <nav aria-label="Navegación principal">
+                <ul class="nav-links" id="primary-nav-links">
+                    <li><a href="#inicio" class="active">Inicio</a></li>
                     <li><a href="nosotros.html">Nosotros</a></li>
                     <li><a href="#servicios">Servicios</a></li>
-                    <li><a href="#calendario">Comunidad</a></li>
                     <li><a href="#agendamiento">Agendar Hora</a></li>
+                    <li><a href="#calendario">Comunidad</a></li>
                 </ul>
 
                 <div class="nav-actions">
-                    <!-- Light/Dark Mode Toggle -->
-                    <button class="btn-icon" id="theme-toggle" title="Cambiar tema">
+                    <button type="button" class="btn-icon" id="theme-toggle" title="Cambiar tema" aria-label="Cambiar tema">
                         <i class="fa-solid fa-moon"></i>
                     </button>
 
-                    <!-- Login Button / User Menu -->
                     <div id="auth-buttons">
-                        <button class="btn-secondary" onclick="window.location.href='acceso.html'">Acceder</button>
+                        <button type="button" class="btn-secondary" onclick="window.location.href='acceso.html'">Acceder</button>
                     </div>
                     <div id="user-menu" style="display: none;">
-                        <button class="btn-primary" onclick="window.location.href='acceso.html'"><i
+                        <button type="button" class="btn-primary" onclick="window.location.href='acceso.html'"><i
                                 class="fa-solid fa-user"></i> Mi Cuenta</button>
-                        <button class="btn-secondary" onclick="logout()" title="Cerrar Sesión"><i
+                        <button type="button" class="btn-secondary" onclick="logout()" title="Cerrar Sesión" aria-label="Cerrar Sesión"><i
                                 class="fa-solid fa-right-from-bracket"></i></button>
                     </div>
                 </div>
@@ -72,72 +75,75 @@
     </header>
 
     <!-- Main Content -->
-    <main>
+    <main id="main-content">
 
         <!-- Hero Section -->
         <section id="inicio" class="hero">
-            <div class="hero-content">
-                <img id="hero-logo" class="hero-logo" src="images/logo-original.webp"
-                    alt="Logo original del Centro Integral PsicArte">
-                <h1 id="hero-title">Centro Integral PsicArte</h1>
-                <p id="hero-subtitle">Psicología, Talleres, Capacitaciones y Artes Escénicas orientados al bienestar
-                    emocional, la expresión personal y el desarrollo humano.</p>
-                <a href="#agendamiento" class="btn-primary" style="font-size: 1.1rem; padding: 14px 28px;">Agendar
-                    Atención en Línea</a>
+            <div class="hero-grid">
+                <div class="hero-copy">
+                    <span class="eyebrow-badge"><i class="fa-solid fa-spa"></i> Atención Online y Presencial</span>
+                    <h1 id="hero-title">Centro Integral PsicArte</h1>
+                    <p id="hero-subtitle" class="hero-subtitle">Psicología, Talleres, Capacitaciones y Artes Escénicas orientados al bienestar emocional, la expresión personal y el desarrollo humano.</p>
+                    <div class="hero-cta-group">
+                        <a href="#agendamiento" class="btn-primary hero-cta-primary">Agendar Atención en Línea <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="#servicios" class="btn-secondary hero-cta-secondary">Explorar Servicios y Aranceles</a>
+                    </div>
+                    <div class="hero-trust-strip" aria-label="Información de respaldo y cobertura">
+                        <span class="hero-trust-item"><i class="fa-solid fa-shield-heart"></i> Registro SIS 710236</span>
+                        <span class="hero-trust-item"><i class="fa-solid fa-file-invoice-dollar"></i> Boleta Electrónica</span>
+                        <span class="hero-trust-item"><i class="fa-solid fa-hand-holding-heart"></i> Reembolso Isapre y Fonasa</span>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="hero-showcase-card">
+                        <img id="hero-logo" class="hero-logo" src="images/logo-original.webp"
+                            alt="Logo original del Centro Integral PsicArte">
+                        <div class="hero-pillars">
+                            <div class="hero-pillar-item">
+                                <span class="hero-pillar-icon" aria-hidden="true"><i class="fa-solid fa-brain"></i></span>
+                                <div class="hero-pillar-text">
+                                    <strong>Psicología y Coaching</strong>
+                                    <span>Acompañamiento clínico, laboral y vocacional</span>
+                                </div>
+                            </div>
+                            <div class="hero-pillar-item">
+                                <span class="hero-pillar-icon" aria-hidden="true"><i class="fa-solid fa-masks-theater"></i></span>
+                                <div class="hero-pillar-text">
+                                    <strong>Arte, Yoga y Escena</strong>
+                                    <span>Talleres expresivos, corporales y formativos</span>
+                                </div>
+                            </div>
+                            <div class="hero-pillar-item">
+                                <span class="hero-pillar-icon" aria-hidden="true"><i class="fa-solid fa-calendar-check"></i></span>
+                                <div class="hero-pillar-text">
+                                    <strong>Reserva 100% en Línea</strong>
+                                    <span>Confirmación inmediata y enlace de videollamada</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
+
             <div id="home-articles-section" class="home-articles-section" style="display: none;">
                 <div class="home-articles-header">
-                    <h2><i class="fa-solid fa-newspaper"
-                            style="color: var(--color-accent); margin-right: 8px;"></i>Noticias y Artículos Destacados
-                    </h2>
-                    <a href="#calendario" class="btn-secondary" style="text-decoration: none; font-size: 0.9rem;">Ver
-                        comunidad <i class="fa-solid fa-arrow-right"></i></a>
+                    <h2><i class="fa-solid fa-newspaper"></i> Noticias y Artículos Destacados</h2>
+                    <a href="#calendario" class="btn-secondary btn-compact">Ver comunidad <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
                 <div id="home-articles-list" class="article-grid" aria-live="polite"></div>
             </div>
         </section>
 
-        <!-- Activities Calendar Section -->
-        <section id="calendario" class="info-section" style="background-color: var(--bg-secondary); max-width: 100%;">
-            <div style="max-width: 1200px; margin: 0 auto;">
-                <h2 class="section-title">Actividades en la Comunidad</h2>
-                <p style="text-align: center; margin-top: -30px; margin-bottom: 25px; color: var(--text-secondary);">
-                    Talleres, charlas, noticias y artículos de interés para participar y conectar con la comunidad.
-                </p>
-                <div class="community-calendar-wrapper">
-                    <!-- Left: Calendar Grid -->
-                    <div class="community-calendar-left">
-                        <div class="calendar-header">
-                            <button class="btn-icon" onclick="prevActivityMonth()"><i
-                                    class="fa-solid fa-chevron-left"></i></button>
-                            <h3 id="activity-month-year"></h3>
-                            <button class="btn-icon" onclick="nextActivityMonth()"><i
-                                    class="fa-solid fa-chevron-right"></i></button>
-                        </div>
-                        <div class="calendar-grid" id="community-calendar-grid">
-                            <!-- Generated by JS -->
-                        </div>
-                    </div>
-                    <!-- Right: Activity Details -->
-                    <div class="community-calendar-right">
-                        <div id="community-activities-list">
-                            <!-- Rendered by JS -->
-                        </div>
-                    </div>
-                </div>
-                <div class="community-articles">
-                    <h3>Noticias y artículos de interés</h3>
-                    <div id="public-articles-list" class="article-grid" aria-live="polite"></div>
-                </div>
-            </div>
-        </section>
-
         <!-- Services Section (Dynamic) -->
         <section id="servicios" class="info-section">
-            <h2 class="section-title" id="services-section-title">Servicios y Aranceles</h2>
-            <p id="services-section-subtitle" style="text-align: center; margin-top: -30px; margin-bottom: 32px; color: var(--text-secondary);">
-                Conoce nuestras áreas de acompañamiento integral, modalidades de atención y opciones de cobertura y reembolso.
-            </p>
+            <div class="section-header">
+                <span class="section-eyebrow">Propuesta Terapéutica y Formativa</span>
+                <h2 class="section-title" id="services-section-title">Servicios y Aranceles</h2>
+                <p id="services-section-subtitle" class="section-subtitle">
+                    Conoce nuestras áreas de acompañamiento integral, modalidades de atención y opciones de cobertura y reembolso.
+                </p>
+            </div>
 
             <!-- Definición de Prestaciones (Dinámico con Carrusel) -->
             <div class="services-overview-carousel-wrapper">
@@ -170,12 +176,12 @@
                     <i class="fa-solid fa-chevron-right"></i>
                 </button>
             </div>
-            <div class="services-carousel-dots" id="overview-carousel-dots" style="display: none; margin-top: -10px; margin-bottom: 30px;"></div>
+            <div class="services-carousel-dots overview-dots-spacing" id="overview-carousel-dots" style="display: none;"></div>
 
             <!-- Cobertura: Boleta de Honorarios, Isapre y Fonasa -->
             <div class="coverage-grid">
                 <div class="coverage-card">
-                    <i class="fa-solid fa-file-invoice-dollar"></i>
+                    <span class="coverage-icon-wrap" aria-hidden="true"><i class="fa-solid fa-file-invoice-dollar"></i></span>
                     <div>
                         <h4>Emisión de Boleta de Honorarios</h4>
                         <p>Todas nuestras prestaciones emiten boleta de honorarios electrónica una vez realizada la
@@ -183,7 +189,7 @@
                     </div>
                 </div>
                 <div class="coverage-card">
-                    <i class="fa-solid fa-kit-medical"></i>
+                    <span class="coverage-icon-wrap" aria-hidden="true"><i class="fa-solid fa-kit-medical"></i></span>
                     <div>
                         <h4>Reembolso en Isapres</h4>
                         <p>Las atenciones psicológicas cuentan con <strong>Registro SIS 710236</strong>
@@ -192,7 +198,7 @@
                     </div>
                 </div>
                 <div class="coverage-card">
-                    <i class="fa-solid fa-hand-holding-heart"></i>
+                    <span class="coverage-icon-wrap" aria-hidden="true"><i class="fa-solid fa-hand-holding-heart"></i></span>
                     <div>
                         <h4>Convenio y Arancel Preferencial Fonasa</h4>
                         <p>Disponemos de aranceles preferenciales en psicoterapia online para pacientes afiliados a
@@ -201,50 +207,61 @@
                 </div>
             </div>
 
-            <div class="services-controls">
-                <div class="provider-tabs" id="provider-tabs" role="tablist" aria-label="Selecciona profesional">
-                    <!-- Rendered dynamically -->
-                </div>
-                <div class="services-filters">
-                    <input type="text" id="services-search" class="form-control search-box"
-                        placeholder="Buscar servicio..." aria-label="Buscar servicios">
-                    <div class="filter-pills" id="service-type-filters" role="group" aria-label="Filtrar por modalidad">
-                        <button class="filter-pill active" data-type="all"
-                            onclick="setServiceTypeFilter('all')">Todos</button>
-                        <button class="filter-pill" data-type="Virtual" onclick="setServiceTypeFilter('Virtual')"><i
-                                class="fa-solid fa-wifi"></i> Online</button>
-                        <button class="filter-pill" data-type="Física" onclick="setServiceTypeFilter('Física')"><i
-                                class="fa-solid fa-building"></i> Presencial</button>
+            <div id="services-catalog-anchor" class="services-catalog-block">
+                <div class="services-controls">
+                    <div class="provider-tabs" id="provider-tabs" role="tablist" aria-label="Selecciona profesional">
+                        <!-- Rendered dynamically -->
                     </div>
-                    <div class="view-toggle-group" role="group" aria-label="Cambiar vista de servicios">
-                        <button class="view-toggle-btn active" data-view="cards" onclick="setServicesView('cards')"
-                            aria-pressed="true">
-                            <i class="fa-solid fa-grip"></i> <span class="toggle-label">Cuadrícula</span>
-                        </button>
-                        <button class="view-toggle-btn" data-view="list" onclick="setServicesView('list')"
-                            aria-pressed="false">
-                            <i class="fa-solid fa-list"></i> <span class="toggle-label">Lista</span>
-                        </button>
+                    <div class="services-filters">
+                        <div class="search-input-wrap">
+                            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                            <input type="text" id="services-search" class="form-control search-box"
+                                placeholder="Buscar servicio por nombre..." aria-label="Buscar servicios">
+                        </div>
+                        <div class="filter-pills" id="service-type-filters" role="group" aria-label="Filtrar por modalidad">
+                            <button type="button" class="filter-pill active" data-type="all"
+                                onclick="setServiceTypeFilter('all')">Todos</button>
+                            <button type="button" class="filter-pill" data-type="Virtual" onclick="setServiceTypeFilter('Virtual')"><i
+                                    class="fa-solid fa-wifi"></i> Online</button>
+                            <button type="button" class="filter-pill" data-type="Física" onclick="setServiceTypeFilter('Física')"><i
+                                    class="fa-solid fa-building"></i> Presencial</button>
+                        </div>
+                        <div class="view-toggle-group" role="group" aria-label="Cambiar vista de servicios">
+                            <button type="button" class="view-toggle-btn active" data-view="cards" onclick="setServicesView('cards')"
+                                aria-pressed="true">
+                                <i class="fa-solid fa-grip"></i> <span class="toggle-label">Cuadrícula</span>
+                            </button>
+                            <button type="button" class="view-toggle-btn" data-view="list" onclick="setServicesView('list')"
+                                aria-pressed="false">
+                                <i class="fa-solid fa-list"></i> <span class="toggle-label">Lista</span>
+                            </button>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="services-carousel-wrapper">
-                <button type="button" class="services-carousel-arrow prev-arrow" id="services-carousel-prev" onclick="changeServicesCarouselPage(-1)" aria-label="Ver servicios anteriores" style="display: none;">
-                    <i class="fa-solid fa-chevron-left"></i>
-                </button>
-                <div class="services-grid" id="dynamic-services-container">
-                    <!-- Rendered dynamically by JS -->
+                <div class="services-carousel-wrapper">
+                    <button type="button" class="services-carousel-arrow prev-arrow" id="services-carousel-prev" onclick="changeServicesCarouselPage(-1)" aria-label="Ver servicios anteriores" style="display: none;">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <div class="services-grid" id="dynamic-services-container">
+                        <div class="skeleton-card"><div class="skeleton skeleton-line short"></div><div class="skeleton skeleton-line title"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-btn"></div></div>
+                        <div class="skeleton-card"><div class="skeleton skeleton-line short"></div><div class="skeleton skeleton-line title"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-btn"></div></div>
+                        <div class="skeleton-card"><div class="skeleton skeleton-line short"></div><div class="skeleton skeleton-line title"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-btn"></div></div>
+                    </div>
+                    <button type="button" class="services-carousel-arrow next-arrow" id="services-carousel-next" onclick="changeServicesCarouselPage(1)" aria-label="Ver más servicios" style="display: none;">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
                 </div>
-                <button type="button" class="services-carousel-arrow next-arrow" id="services-carousel-next" onclick="changeServicesCarouselPage(1)" aria-label="Ver más servicios" style="display: none;">
-                    <i class="fa-solid fa-chevron-right"></i>
-                </button>
+                <div class="services-carousel-dots" id="services-carousel-dots" style="display: none;"></div>
             </div>
-            <div class="services-carousel-dots" id="services-carousel-dots" style="display: none;"></div>
         </section>
 
         <!-- Booking Widget Section -->
         <section id="agendamiento" class="info-section">
-            <h2 class="section-title">Sistema de Reservas en Línea</h2>
+            <div class="section-header">
+                <span class="section-eyebrow">Reserva en Línea</span>
+                <h2 class="section-title">Agenda tu Hora</h2>
+                <p class="section-subtitle">Elige el acompañamiento que necesitas, selecciona el bloque que mejor se adapte a tu rutina y confirma en minutos.</p>
+            </div>
 
             <div class="booking-widget">
                 <!-- Steps Indicators -->
@@ -269,100 +286,114 @@
 
                 <!-- Step 1 Pane: Select Service & Professional -->
                 <div class="booking-pane active" id="pane-step-1">
-                    <h3 style="margin-bottom: 20px;">1. Selecciona el Profesional y Servicio</h3>
+                    <h3 class="booking-pane-title">1. Selecciona el Profesional y Servicio</h3>
+                    <p class="booking-pane-subtitle">Puedes comenzar eligiendo a tu especialista o buscando directamente la prestación que necesitas.</p>
 
                     <!-- Search Method Tabs -->
                     <div class="search-method-selector" role="tablist" aria-label="Método de búsqueda">
-                        <button class="btn-method active" role="tab" aria-selected="true"
+                        <button type="button" class="btn-method active" role="tab" aria-selected="true"
                             aria-controls="search-by-provider-group" id="tab-provider"
                             onclick="setSearchMethod('provider')">
                             <i class="fa-solid fa-user-doctor"></i> Buscar por Profesional
                         </button>
-                        <button class="btn-method" role="tab" aria-selected="false"
+                        <button type="button" class="btn-method" role="tab" aria-selected="false"
                             aria-controls="search-by-service-group" id="tab-service"
                             onclick="setSearchMethod('service')">
                             <i class="fa-solid fa-list"></i> Buscar por Servicio
                         </button>
                     </div>
 
-                    <!-- Provider-first flow (current) -->
+                    <!-- Provider-first flow -->
                     <div id="search-by-provider-group" role="tabpanel" aria-labelledby="tab-provider">
-                        <div class="form-group">
-                            <label for="booking-provider">Profesional:</label>
-                            <select id="booking-provider" class="form-control" onchange="onBookingProviderChange()">
+                        <div class="booking-picker-section">
+                            <div class="booking-picker-header">
+                                <label class="booking-picker-label" for="booking-provider">Profesional</label>
+                                <span class="booking-picker-hint">Haz clic para ver sus servicios disponibles</span>
+                            </div>
+                            <select id="booking-provider" class="booking-select-sr" onchange="onBookingProviderChange()">
                                 <option value="">Selecciona profesional...</option>
-                                <!-- Populated dynamically -->
                             </select>
+                            <div id="booking-provider-cards" class="booking-picker-grid" aria-live="polite"></div>
                         </div>
 
-                        <div class="form-group" id="booking-service-container">
-                            <label for="booking-service">Servicio:</label>
-                            <select id="booking-service" class="form-control">
+                        <div class="booking-picker-section" id="booking-service-container">
+                            <div class="booking-picker-header">
+                                <label class="booking-picker-label" for="booking-service">Servicio</label>
+                                <span class="booking-picker-hint">Selecciona la prestación y modalidad</span>
+                            </div>
+                            <select id="booking-service" class="booking-select-sr">
                                 <option value="">Selecciona un profesional primero...</option>
-                                <!-- Populated dynamically -->
                             </select>
+                            <div id="booking-service-cards" class="booking-picker-grid" aria-live="polite"></div>
                         </div>
                     </div>
 
-                    <!-- Service-first flow (new) -->
+                    <!-- Service-first flow -->
                     <div id="search-by-service-group" role="tabpanel" aria-labelledby="tab-service"
                         style="display: none;">
-                        <div class="form-group">
-                            <label for="booking-service-all">Servicio:</label>
-                            <select id="booking-service-all" class="form-control"
+                        <div class="booking-picker-section">
+                            <div class="booking-picker-header">
+                                <label class="booking-picker-label" for="booking-service-all">Servicio</label>
+                                <span class="booking-picker-hint">Filtra o elige una prestación</span>
+                            </div>
+                            <div class="search-input-wrap booking-picker-search">
+                                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                                <input type="text" id="booking-service-search" class="form-control search-box"
+                                    placeholder="Filtrar servicios..." aria-label="Filtrar servicios de reserva">
+                            </div>
+                            <select id="booking-service-all" class="booking-select-sr"
                                 onchange="onBookingServiceAllChange()">
                                 <option value="">Selecciona un servicio...</option>
-                                <!-- Populated dynamically with all services -->
                             </select>
+                            <div id="booking-service-all-cards" class="booking-picker-grid" aria-live="polite"></div>
                         </div>
 
-                        <div class="form-group">
-                            <label for="booking-provider-auto">Profesional:</label>
-                            <select id="booking-provider-auto" class="form-control">
+                        <div class="booking-picker-section">
+                            <div class="booking-picker-header">
+                                <label class="booking-picker-label" for="booking-provider-auto">Profesional</label>
+                                <span class="booking-picker-hint">Opcional: elige un profesional específico</span>
+                            </div>
+                            <select id="booking-provider-auto" class="booking-select-sr">
                                 <option value="">Cualquier profesional disponible</option>
                             </select>
+                            <div id="booking-provider-auto-cards" class="booking-picker-grid" aria-live="polite"></div>
                         </div>
                     </div>
 
-                    <div style="display: flex; justify-content: flex-end; margin-top: 30px;">
-                        <button class="btn-primary" onclick="goToStep(2)">Continuar <i
+                    <div class="booking-nav-footer end">
+                        <button type="button" class="btn-primary" onclick="goToStep(2)">Ver Horarios Disponibles <i
                                 class="fa-solid fa-arrow-right"></i></button>
                     </div>
                 </div>
 
                 <!-- Step 2 Pane: Calendar & Available Hours -->
                 <div class="booking-pane" id="pane-step-2">
-                    <h3 style="margin-bottom: 15px;">2. Selecciona Fecha y Hora</h3>
+                    <h3 class="booking-pane-title">2. Selecciona Fecha y Hora</h3>
+                    <p class="booking-pane-subtitle">Los días marcados con un punto cuentan con bloques disponibles.</p>
 
                     <!-- Resumen Selección Previa Paso 1 -->
-                    <div class="booking-step-summary" id="step2-selection-summary"
-                        style="background: var(--bg-secondary); border-left: 4px solid var(--color-accent); padding: 12px 18px; border-radius: 6px; margin-bottom: 25px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; box-shadow: 0 4px 6px -1px var(--color-shadow);">
-                        <div
-                            style="display: flex; gap: 20px; flex-wrap: wrap; font-size: 0.95rem; align-items: center;">
-                            <div><i class="fa-solid fa-user-doctor"
-                                    style="color: var(--color-accent); margin-right: 6px;"></i><strong>Profesional:</strong>
+                    <div class="booking-step-summary" id="step2-selection-summary">
+                        <div class="booking-summary-items">
+                            <div><i class="fa-solid fa-user-doctor"></i><strong>Profesional:</strong>
                                 <span id="step2-sum-provider">-</span></div>
-                            <div><i class="fa-solid fa-notes-medical"
-                                    style="color: var(--color-accent); margin-right: 6px;"></i><strong>Servicio:</strong>
+                            <div><i class="fa-solid fa-notes-medical"></i><strong>Servicio:</strong>
                                 <span id="step2-sum-service">-</span></div>
-                            <div><i class="fa-solid fa-tag"
-                                    style="color: var(--color-accent); margin-right: 6px;"></i><strong>Valor:</strong>
+                            <div><i class="fa-solid fa-tag"></i><strong>Valor:</strong>
                                 <span id="step2-sum-price">-</span></div>
                         </div>
-                        <button type="button" onclick="goToStep(1)"
-                            style="font-size: 0.85rem; color: var(--color-accent); background: none; border: 1px solid var(--color-accent); padding: 5px 12px; border-radius: 4px; cursor: pointer; transition: all 0.2s;">
+                        <button type="button" class="btn-secondary btn-compact" onclick="goToStep(1)">
                             <i class="fa-solid fa-pen-to-square"></i> Cambiar
                         </button>
                     </div>
 
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                    <div class="booking-step2-grid">
                         <!-- Date Selector -->
-                        <div>
+                        <div class="calendar-panel">
                             <div class="calendar-header">
-                                <button class="btn-icon" onclick="prevMonth()"><i
+                                <button type="button" class="btn-icon" onclick="prevMonth()" aria-label="Mes anterior"><i
                                         class="fa-solid fa-chevron-left"></i></button>
-                                <span id="calendar-month-year" style="font-weight: 700;"></span>
-                                <button class="btn-icon" onclick="nextMonth()"><i
+                                <span id="calendar-month-year" class="calendar-month-label"></span>
+                                <button type="button" class="btn-icon" onclick="nextMonth()" aria-label="Mes siguiente"><i
                                         class="fa-solid fa-chevron-right"></i></button>
                             </div>
                             <div class="calendar-grid" id="booking-calendar">
@@ -371,54 +402,47 @@
                         </div>
 
                         <!-- Slots Selector -->
-                        <div>
+                        <div class="slots-panel">
                             <div class="time-slots-header" id="selected-date-label">Selecciona una fecha en el
                                 calendario</div>
-                            <div class="time-slots-grid" id="booking-slots">
-                                <!-- Generated Dynamically based on doctor blocks and room schedules -->
+                            <div id="booking-slots" aria-live="polite">
+                                <!-- Generated Dynamically -->
                             </div>
                         </div>
                     </div>
 
-                    <div style="display: flex; justify-content: space-between; margin-top: 30px;">
-                        <button class="btn-secondary" onclick="goToStep(1)"><i class="fa-solid fa-arrow-left"></i>
+                    <div class="booking-nav-footer">
+                        <button type="button" class="btn-secondary" onclick="goToStep(1)"><i class="fa-solid fa-arrow-left"></i>
                             Atrás</button>
-                        <button class="btn-primary" onclick="goToStep(3)">Continuar <i
+                        <button type="button" class="btn-primary" onclick="goToStep(3)">Continuar <i
                                 class="fa-solid fa-arrow-right"></i></button>
                     </div>
                 </div>
 
                 <!-- Step 3 Pane: Personal Info Form -->
                 <div class="booking-pane" id="pane-step-3">
-                    <h3 style="margin-bottom: 15px;">3. Datos del Paciente</h3>
+                    <h3 class="booking-pane-title">3. Datos del Paciente</h3>
+                    <p class="booking-pane-subtitle">Utilizaremos estos datos para enviarte tu confirmación, boleta y enlace de sesión.</p>
 
                     <!-- Resumen Selección Previa Pasos 1 y 2 -->
-                    <div class="booking-step-summary" id="step3-selection-summary"
-                        style="background: var(--bg-secondary); border-left: 4px solid var(--color-accent); padding: 12px 18px; border-radius: 6px; margin-bottom: 25px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; box-shadow: 0 4px 6px -1px var(--color-shadow);">
-                        <div
-                            style="display: flex; gap: 20px; flex-wrap: wrap; font-size: 0.95rem; align-items: center;">
-                            <div><i class="fa-solid fa-user-doctor"
-                                    style="color: var(--color-accent); margin-right: 6px;"></i><strong>Profesional:</strong>
+                    <div class="booking-step-summary" id="step3-selection-summary">
+                        <div class="booking-summary-items">
+                            <div><i class="fa-solid fa-user-doctor"></i><strong>Profesional:</strong>
                                 <span id="step3-sum-provider">-</span></div>
-                            <div><i class="fa-solid fa-notes-medical"
-                                    style="color: var(--color-accent); margin-right: 6px;"></i><strong>Servicio:</strong>
+                            <div><i class="fa-solid fa-notes-medical"></i><strong>Servicio:</strong>
                                 <span id="step3-sum-service">-</span></div>
-                            <div><i class="fa-solid fa-calendar-day"
-                                    style="color: var(--color-accent); margin-right: 6px;"></i><strong>Fecha y
+                            <div><i class="fa-solid fa-calendar-day"></i><strong>Fecha y
                                     Hora:</strong> <span id="step3-sum-datetime">-</span></div>
-                            <div><i class="fa-solid fa-tag"
-                                    style="color: var(--color-accent); margin-right: 6px;"></i><strong>Total:</strong>
+                            <div><i class="fa-solid fa-tag"></i><strong>Total:</strong>
                                 <span id="step3-sum-price">-</span></div>
                         </div>
-                        <button type="button" onclick="goToStep(2)"
-                            style="font-size: 0.85rem; color: var(--color-accent); background: none; border: 1px solid var(--color-accent); padding: 5px 12px; border-radius: 4px; cursor: pointer; transition: all 0.2s;">
+                        <button type="button" class="btn-secondary btn-compact" onclick="goToStep(2)">
                             <i class="fa-solid fa-pen-to-square"></i> Modificar Cita
                         </button>
                     </div>
 
-                    <div id="logged-in-autofill-msg"
-                        style="background-color: var(--color-success-bg); border-left: 4px solid var(--color-success); padding: 12px; margin-bottom: 20px; border-radius: 4px; display: none;">
-                        <i class="fa-solid fa-circle-check" style="color: var(--color-success);"></i> Datos de su último
+                    <div id="logged-in-autofill-msg" class="autofill-notice">
+                        <i class="fa-solid fa-circle-check"></i> Datos de su último
                         agendamiento autocompletados automáticamente.
                     </div>
 
@@ -448,88 +472,121 @@
                             </div>
                         </div>
                         <div class="form-group">
-                            <label
-                                style="display: flex; align-items: center; gap: 8px; font-weight: normal; cursor: pointer;">
-                                <input type="checkbox" id="accept-terms" required> Acepto los <span class="terms-link"
-                                    onclick="openTermsModal()">Términos y Condiciones</span> del centro PsicArte.
+                            <label class="terms-checkbox-label">
+                                <input type="checkbox" id="accept-terms" required>
+                                <span>Acepto los <span class="terms-link" role="button" tabindex="0"
+                                        onclick="openTermsModal()" onkeydown="if(event.key==='Enter')openTermsModal()">Términos y Condiciones</span> del centro PsicArte.</span>
                             </label>
                         </div>
                     </form>
 
-                    <div style="display: flex; justify-content: space-between; margin-top: 30px;">
-                        <button class="btn-secondary" onclick="goToStep(2)"><i class="fa-solid fa-arrow-left"></i>
+                    <div class="booking-nav-footer">
+                        <button type="button" class="btn-secondary" onclick="goToStep(2)"><i class="fa-solid fa-arrow-left"></i>
                             Atrás</button>
-                        <button class="btn-primary" onclick="goToStep(4)">Continuar al Pago <i
+                        <button type="button" class="btn-primary" onclick="goToStep(4)">Continuar al Pago <i
                                 class="fa-solid fa-arrow-right"></i></button>
                     </div>
                 </div>
 
                 <!-- Step 4 Pane: Payment Screen -->
                 <div class="booking-pane" id="pane-step-4">
-                    <h3 style="margin-bottom: 20px;">4. Confirmación y Pago</h3>
+                    <h3 class="booking-pane-title">4. Confirmación y Pago</h3>
+                    <p class="booking-pane-subtitle">Revisa el detalle de tu reserva antes de realizar la transferencia segura.</p>
 
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                    <div class="booking-step4-grid">
                         <!-- Summary -->
                         <div>
-                            <h4>Resumen del Servicio</h4>
+                            <h4 class="step4-heading">Resumen del Servicio</h4>
                             <div class="booking-summary-box">
                                 <div class="booking-summary-row">
-                                    <span>Profesional:</span>
+                                    <span>Profesional</span>
                                     <span id="sum-provider">-</span>
                                 </div>
                                 <div class="booking-summary-row">
-                                    <span>Servicio:</span>
+                                    <span>Servicio</span>
                                     <span id="sum-service">-</span>
                                 </div>
                                 <div class="booking-summary-row">
-                                    <span>Sala/Modalidad:</span>
+                                    <span>Sala / Modalidad</span>
                                     <span id="sum-room">-</span>
                                 </div>
                                 <div class="booking-summary-row">
-                                    <span>Fecha y Hora:</span>
+                                    <span>Fecha y Hora</span>
                                     <span id="sum-datetime">-</span>
                                 </div>
                                 <div class="booking-summary-row">
-                                    <span>Paciente:</span>
+                                    <span>Paciente</span>
                                     <span id="sum-patient">-</span>
                                 </div>
                                 <div class="booking-summary-row">
-                                    <span>Total a Pagar:</span>
+                                    <span>Total a Pagar</span>
                                     <span id="sum-price">-</span>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Khipu Payment Panel -->
-                        <div
-                            style="background: var(--bg-secondary); border: 1px solid var(--color-border); padding: 25px; border-radius: var(--radius-md); text-align: center; margin-top: 10px;">
-                            <div style="margin-bottom: 15px;">
-                                <i class="fa-solid fa-building-columns"
-                                    style="font-size: 2.5rem; color: var(--color-accent); display: block; margin-bottom: 10px;"></i>
-                                <span
-                                    style="font-weight: 700; font-size: 1.1rem; letter-spacing: 0.5px; color: var(--text-primary);">khipu</span>
-                                <span
-                                    style="font-size: 0.8rem; background: var(--color-accent); color: var(--color-accent-text); padding: 2px 6px; border-radius: var(--radius-sm); margin-left: 5px; font-weight: 600; vertical-align: middle;">Pago
-                                    Seguro</span>
+                        <div class="khipu-payment-card">
+                            <div class="khipu-brand-row">
+                                <i class="fa-solid fa-building-columns khipu-brand-icon" aria-hidden="true"></i>
+                                <span class="khipu-brand-name">khipu</span>
+                                <span class="khipu-secure-badge">Pago Seguro</span>
                             </div>
-                            <p
-                                style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 20px; line-height: 1.4;">
+                            <p class="khipu-description">
                                 Paga al instante utilizando tu banca electrónica (BancoEstado, Santander, de Chile, BCI,
                                 etc.). La transferencia se procesa y confirma de forma 100% automatizada.
                             </p>
-                            <div
-                                style="display: flex; justify-content: center; align-items: center; gap: 8px; color: var(--color-success); font-size: 0.85rem; font-weight: 500;">
+                            <div class="khipu-ssl-note">
                                 <i class="fa-solid fa-shield-halved"></i> Transacción protegida mediante SSL/TLS
                             </div>
                         </div>
                     </div>
 
-                    <div style="display: flex; justify-content: space-between; margin-top: 30px;">
-                        <button class="btn-secondary" onclick="goToStep(3)"><i class="fa-solid fa-arrow-left"></i>
+                    <div class="booking-nav-footer">
+                        <button type="button" class="btn-secondary" onclick="goToStep(3)"><i class="fa-solid fa-arrow-left"></i>
                             Atrás</button>
-                        <button class="btn-primary" style="background-color: var(--color-success);"
-                            onclick="processPayment()">Pagar y Confirmar Cita</button>
+                        <button type="button" class="btn-primary btn-success-action"
+                            onclick="processPayment()">Pagar y Confirmar Cita <i class="fa-solid fa-lock"></i></button>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Activities Calendar Section -->
+        <section id="calendario" class="info-section section-band-alt">
+            <div class="section-inner">
+                <div class="section-header">
+                    <span class="section-eyebrow">Encuentros y Divulgación</span>
+                    <h2 class="section-title">Actividades en la Comunidad</h2>
+                    <p class="section-subtitle">
+                        Talleres, charlas, noticias y artículos de interés para participar y conectar con la comunidad.
+                    </p>
+                </div>
+
+                <div class="community-calendar-wrapper">
+                    <!-- Left: Calendar Grid -->
+                    <div class="community-calendar-left">
+                        <div class="calendar-header">
+                            <button type="button" class="btn-icon" onclick="prevActivityMonth()" aria-label="Mes anterior de actividades"><i
+                                    class="fa-solid fa-chevron-left"></i></button>
+                            <h3 id="activity-month-year"></h3>
+                            <button type="button" class="btn-icon" onclick="nextActivityMonth()" aria-label="Mes siguiente de actividades"><i
+                                    class="fa-solid fa-chevron-right"></i></button>
+                        </div>
+                        <div class="calendar-grid" id="community-calendar-grid">
+                            <!-- Generated by JS -->
+                        </div>
+                    </div>
+                    <!-- Right: Activity Details -->
+                    <div class="community-calendar-right">
+                        <div id="community-activities-list" aria-live="polite">
+                            <!-- Rendered by JS -->
+                        </div>
+                    </div>
+                </div>
+                <div class="community-articles">
+                    <h3>Noticias y artículos de interés</h3>
+                    <div id="public-articles-list" class="article-grid" aria-live="polite"></div>
                 </div>
             </div>
         </section>
@@ -550,22 +607,20 @@
                     <li><a href="#inicio">Inicio</a></li>
                     <li><a href="nosotros.html">Nosotros</a></li>
                     <li><a href="#servicios">Servicios</a></li>
-                    <li><a href="#calendario">Actividades</a></li>
                     <li><a href="#agendamiento">Reservar Hora</a></li>
+                    <li><a href="#calendario">Actividades</a></li>
                 </ul>
             </div>
             <div class="footer-contact">
                 <h4>Contacto</h4>
-                <p><i class="fa-solid fa-envelope" style="color: var(--color-gold);"></i> <span
+                <p><i class="fa-solid fa-envelope"></i> <span
                         id="contact-email">contacto@centropsicarte.cl</span></p>
-                <p><i class="fa-solid fa-phone" style="color: var(--color-gold);"></i> <span
+                <p><i class="fa-solid fa-phone"></i> <span
                         id="contact-phone">+56961676706</span></p>
-                <p><i class="fa-solid fa-location-dot" style="color: var(--color-gold);"></i> Modalidad Online y
+                <p><i class="fa-solid fa-location-dot"></i> Modalidad Online y
                     Presencial</p>
-                <p id="contact-address-row" hidden><i class="fa-solid fa-location-dot"
-                        style="color: var(--color-gold);"></i> <span id="contact-address"></span></p>
-                <p id="contact-instagram-row" hidden><i class="fa-brands fa-instagram"
-                        style="color: var(--color-gold);"></i> <a id="contact-instagram" target="_blank"
+                <p id="contact-address-row" hidden><i class="fa-solid fa-location-dot"></i> <span id="contact-address"></span></p>
+                <p id="contact-instagram-row" hidden><i class="fa-brands fa-instagram"></i> <a id="contact-instagram" target="_blank"
                         rel="noopener noreferrer"></a></p>
             </div>
         </div>
@@ -574,50 +629,66 @@
         </div>
     </footer>
 
-    <!-- Terms & Conditions Modal -->
-    <div id="terms-modal" class="modal-overlay">
-        <div class="modal-container" style="max-width: 700px;">
+    <!-- Article Reader Modal -->
+    <div id="article-reader-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="article-modal-title">
+        <div class="modal-container modal-container-wide">
             <div class="modal-header">
-                <h3>Términos y Condiciones</h3>
-                <button class="modal-close" onclick="closeTermsModal()"><i class="fa-solid fa-xmark"></i></button>
+                <h3 id="article-modal-title">Artículo</h3>
+                <button type="button" class="modal-close" onclick="closeArticleModal()" aria-label="Cerrar artículo"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            <div class="modal-body" style="font-size: 0.9rem; line-height: 1.5; color: var(--text-secondary);">
+            <div class="modal-body">
+                <div class="article-reader-meta">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span id="article-modal-date">-</span>
+                </div>
+                <p id="article-modal-summary" class="article-reader-summary"></p>
+                <div id="article-modal-body" class="article-reader-body"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-primary" onclick="closeArticleModal()">Cerrar lectura</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms & Conditions Modal -->
+    <div id="terms-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="terms-modal-title">
+        <div class="modal-container modal-container-wide">
+            <div class="modal-header">
+                <h3 id="terms-modal-title">Términos y Condiciones</h3>
+                <button type="button" class="modal-close" onclick="closeTermsModal()" aria-label="Cerrar términos"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body terms-body">
                 <p><strong>1. Modalidades de Atención</strong><br>
                     Nuestros servicios se prestan en modalidad virtual (Online) y física (Presencial). Para consultas
                     online, el paciente es responsable de contar con una conexión a internet estable.</p>
-                <br>
                 <p><strong>2. Agendamiento y Confirmación</strong><br>
                     Las citas quedan confirmadas únicamente tras realizar el pago virtual del servicio. Esto reserva el
                     espacio de la sala (virtual o física) y el tiempo del prestador.</p>
-                <br>
                 <p><strong>3. Políticas de Reagendamiento y Cancelación</strong><br>
                     Las sesiones pagadas no tienen devolución de dinero. En caso de inasistencia, podrá reagendarse solo
                     una vez con un mínimo de 24 horas de anticipación, sujeto a la disponibilidad del profesional.</p>
-                <br>
                 <p><strong>4. Bloqueos de Agenda</strong><br>
                     El centro se reserva el derecho de suspender o reagendar citas en caso de enfermedad del prestador o
                     fuerza mayor. Se le notificará al paciente inmediatamente.</p>
-                <br>
                 <p><strong>5. Privacidad y Confidencialidad</strong><br>
                     Toda la información tratada en psicoterapia es confidencial y regida por los principios de la ética
                     profesional y legislación vigente chilena.</p>
             </div>
             <div class="modal-footer">
-                <button class="btn-primary" onclick="closeTermsModal()">Cerrar</button>
+                <button type="button" class="btn-primary" onclick="closeTermsModal()">Cerrar</button>
             </div>
         </div>
     </div>
 
     <!-- Activity Enrollment Modal -->
-    <div id="activity-enroll-modal" class="modal-overlay">
+    <div id="activity-enroll-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="enroll-modal-title">
         <div class="modal-container">
             <div class="modal-header">
-                <h3>Inscripción en Actividad</h3>
-                <button class="modal-close" onclick="closeEnrollModal()"><i class="fa-solid fa-xmark"></i></button>
+                <h3 id="enroll-modal-title">Inscripción en Actividad</h3>
+                <button type="button" class="modal-close" onclick="closeEnrollModal()" aria-label="Cerrar inscripción"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="modal-body">
-                <p id="enroll-activity-name" style="font-weight: 600; margin-bottom: 15px; color: var(--color-accent);">
-                </p>
+                <p id="enroll-activity-name" class="enroll-activity-title"></p>
                 <form id="enroll-form" onsubmit="submitActivityEnrollment(event)">
                     <input type="hidden" id="enroll-activity-id">
                     <div class="form-group">
@@ -637,24 +708,23 @@
                 </form>
             </div>
             <div class="modal-footer">
-                <button class="btn-secondary" onclick="closeEnrollModal()">Cancelar</button>
-                <button class="btn-primary" onclick="document.getElementById('enroll-form').requestSubmit()">Confirmar
+                <button type="button" class="btn-secondary" onclick="closeEnrollModal()">Cancelar</button>
+                <button type="button" class="btn-primary" onclick="document.getElementById('enroll-form').requestSubmit()">Confirmar
                     Inscripción</button>
             </div>
         </div>
     </div>
 
     <!-- Admin View Enrollments Modal -->
-    <div id="admin-view-enrollments-modal" class="modal-overlay">
-        <div class="modal-container" style="max-width: 700px;">
+    <div id="admin-view-enrollments-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="admin-enrollments-modal-title">
+        <div class="modal-container modal-container-wide">
             <div class="modal-header">
-                <h3>Inscritos en la Actividad</h3>
-                <button class="modal-close" onclick="closeAdminEnrollmentsModal()"><i
+                <h3 id="admin-enrollments-modal-title">Inscritos en la Actividad</h3>
+                <button type="button" class="modal-close" onclick="closeAdminEnrollmentsModal()" aria-label="Cerrar lista de inscritos"><i
                         class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="modal-body">
-                <p id="admin-enrollments-activity-name"
-                    style="font-weight: 600; margin-bottom: 15px; color: var(--color-accent);"></p>
+                <p id="admin-enrollments-activity-name" class="enroll-activity-title"></p>
                 <div class="table-responsive">
                     <table class="admin-table">
                         <thead>
@@ -670,12 +740,11 @@
                         </tbody>
                     </table>
                 </div>
-                <p id="admin-enrollments-empty"
-                    style="text-align: center; color: var(--text-secondary); display: none;">No hay inscritos en esta
+                <p id="admin-enrollments-empty" class="article-empty" style="display: none; text-align: center;">No hay inscritos en esta
                     actividad.</p>
             </div>
             <div class="modal-footer">
-                <button class="btn-primary" onclick="closeAdminEnrollmentsModal()">Cerrar</button>
+                <button type="button" class="btn-primary" onclick="closeAdminEnrollmentsModal()">Cerrar</button>
             </div>
         </div>
     </div>

@@ -7,11 +7,13 @@
     <title>Nosotros - Centro Integral PsicArte</title>
     <meta name="description"
         content="Conoce al Centro Integral PsicArte: nuestra misión, visión y equipo de profesionales.">
+    <link rel="icon" type="image/webp" href="images/logo-original.webp">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 
 <body>
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
     <!-- Navigation Header -->
     <header>
@@ -20,37 +22,47 @@
                 <img id="nav-logo" src="images/logo_light.png" alt="PsicArte Logo">
             </a>
 
-            <nav>
-                <ul class="nav-links">
+            <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="primary-nav-links">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <nav aria-label="Navegación principal">
+                <ul class="nav-links" id="primary-nav-links">
                     <li><a href="index.html#inicio">Inicio</a></li>
-                    <li><a href="nosotros.html" style="color: var(--color-accent);">Nosotros</a></li>
+                    <li><a href="nosotros.html" class="active" aria-current="page">Nosotros</a></li>
                     <li><a href="index.html#servicios">Servicios</a></li>
-                    <li><a href="index.html#calendario">Comunidad</a></li>
                     <li><a href="index.html#agendamiento">Agendar Hora</a></li>
+                    <li><a href="index.html#calendario">Comunidad</a></li>
                 </ul>
 
                 <div class="nav-actions">
-                    <button class="btn-icon" id="theme-toggle" title="Cambiar tema">
+                    <button type="button" class="btn-icon" id="theme-toggle" title="Cambiar tema" aria-label="Cambiar tema">
                         <i class="fa-solid fa-moon"></i>
                     </button>
+                    <a id="standalone-auth-link" href="acceso.html" class="btn-secondary">Acceder</a>
                 </div>
             </nav>
         </div>
     </header>
 
     <!-- Main Content -->
-    <main>
+    <main id="main-content">
         <!-- Presentation, Mission & Vision -->
         <section id="nosotros" class="info-section">
-            <h2 class="section-title">Sobre Nosotros</h2>
-            <div class="card" style="margin-bottom: 30px;">
+            <div class="section-header">
+                <span class="section-eyebrow">Identidad y Propósito</span>
+                <h2 class="section-title">Sobre Nosotros</h2>
+                <p class="section-subtitle">Un espacio donde la salud mental, la pedagogía, el cuerpo y las artes escénicas dialogan con rigor y calidez.</p>
+            </div>
+
+            <div class="card presentation-card">
                 <h3>Presentación</h3>
-                <p id="presentation-text-short" style="margin: 15px 0; color: var(--text-secondary);">
+                <p id="presentation-text-short" class="presentation-body">
                     PsicArte es un centro integral orientado al bienestar emocional, el desarrollo personal, la
                     expresión creativa y la formación de personas, familias, comunidades educativas y equipos de
                     trabajo.
                 </p>
-                <p id="presentation-text-full" style="display: none; margin: 15px 0; color: var(--text-secondary);">
+                <p id="presentation-text-full" class="presentation-body" style="display: none;">
                     PsicArte es un centro integral orientado al bienestar emocional, el desarrollo personal, la
                     expresión creativa y la formación de personas, familias, comunidades educativas y equipos de
                     trabajo. Integra psicología, talleres, capacitaciones, yoga, teatro y artes escénicas, articulando
@@ -61,49 +73,53 @@
                     escolar, autocuidado, manejo de conflictos, bienestar laboral, riesgos psicosociales, expresión
                     escénica, creatividad y desarrollo humano.
                 </p>
-                <button class="btn-readmore" id="btn-toggle-presentation" onclick="togglePresentation()">Leer más <i
+                <button type="button" class="btn-readmore" id="btn-toggle-presentation" onclick="togglePresentation()">Leer más <i
                         class="fa-solid fa-chevron-down"></i></button>
             </div>
 
             <div class="mv-container">
                 <div class="card">
-                    <h3 style="color: var(--color-pomegranate);"><i class="fa-solid fa-bullseye"></i> Misión</h3>
-                    <p id="mission-text" style="margin-top: 10px; color: var(--text-secondary);">
+                    <h3 class="mv-card-title"><i class="fa-solid fa-bullseye"></i> Misión</h3>
+                    <p id="mission-text" class="mv-card-body">
                         Nuestra misión es acompañar procesos de bienestar, aprendizaje y desarrollo humano a través de
                         intervenciones psicológicas, talleres, capacitaciones y experiencias corporales y artísticas que
                         integren la salud mental, la educación, el teatro, el yoga y la expresión personal.
                     </p>
                 </div>
                 <div class="card">
-                    <h3 style="color: var(--color-gold);"><i class="fa-solid fa-eye"></i> Visión</h3>
-                    <p id="vision-text" style="margin-top: 10px; color: var(--text-secondary);">
+                    <h3 class="mv-card-title"><i class="fa-solid fa-eye"></i> Visión</h3>
+                    <p id="vision-text" class="mv-card-body">
                         Aspiramos a que PsicArte sea reconocido como un centro integral que articula salud mental y las
                         artes escénicas, desprendiendo la educación, capacitación y el cuerpo de manera profesional,
                         sensible e innovadora.
                     </p>
                 </div>
                 <div class="card" id="objectives-card" style="display: none;">
-                    <h3 style="color: var(--color-info);"><i class="fa-solid fa-rocket"></i> Objetivos</h3>
-                    <p id="objectives-text" style="margin-top: 10px; color: var(--text-secondary);">
-                    </p>
+                    <h3 class="mv-card-title"><i class="fa-solid fa-rocket"></i> Objetivos</h3>
+                    <p id="objectives-text" class="mv-card-body"></p>
                 </div>
             </div>
         </section>
 
         <!-- Professionals Section -->
-        <section id="profesionales" class="info-section"
-            style="background-color: var(--bg-secondary); max-width: 100%;">
-            <div style="max-width: 1200px; margin: 0 auto;">
-                <h2 class="section-title">Nuestros Profesionales</h2>
-                <div class="grid-3" id="professionals-list">
+        <section id="profesionales" class="info-section section-band-alt">
+            <div class="section-inner">
+                <div class="section-header">
+                    <span class="section-eyebrow">Equipo Interdisciplinario</span>
+                    <h2 class="section-title">Nuestros Profesionales</h2>
+                    <p class="section-subtitle">Conoce a quienes acompañan tus procesos terapéuticos, formativos y expresivos.</p>
                 </div>
+                <div class="grid-3" id="professionals-list"></div>
             </div>
         </section>
 
         <!-- CTA to Booking -->
-        <section class="info-section" style="text-align: center; padding: 40px 24px;">
-            <a href="index.html#agendamiento" class="btn-primary"
-                style="font-size: 1.1rem; padding: 14px 28px;">Reservar Hora <i class="fa-solid fa-arrow-right"></i></a>
+        <section class="info-section about-cta-section">
+            <div class="about-cta-box">
+                <h3>¿Listo para dar el primer paso?</h3>
+                <p>Revisa los horarios disponibles en línea y agenda una sesión con el profesional que mejor se ajuste a tus necesidades.</p>
+                <a href="index.html#agendamiento" class="btn-primary hero-cta-primary">Reservar Hora <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
         </section>
     </main>
 
@@ -121,20 +137,20 @@
                     <li><a href="index.html#inicio">Inicio</a></li>
                     <li><a href="nosotros.html">Nosotros</a></li>
                     <li><a href="index.html#servicios">Servicios</a></li>
-                    <li><a href="index.html#calendario">Actividades</a></li>
                     <li><a href="index.html#agendamiento">Reservar Hora</a></li>
+                    <li><a href="index.html#calendario">Actividades</a></li>
                 </ul>
             </div>
             <div class="footer-contact">
                 <h4>Contacto</h4>
-                <p><i class="fa-solid fa-envelope" style="color: var(--color-gold);"></i> <span
+                <p><i class="fa-solid fa-envelope"></i> <span
                         id="contact-email">contacto@centropsicarte.cl</span></p>
-                <p><i class="fa-solid fa-phone" style="color: var(--color-gold);"></i> <span
+                <p><i class="fa-solid fa-phone"></i> <span
                         id="contact-phone">+56961676706</span></p>
-                <p><i class="fa-solid fa-location-dot" style="color: var(--color-gold);"></i> Modalidad Online y
+                <p><i class="fa-solid fa-location-dot"></i> Modalidad Online y
                     Presencial</p>
-                <p id="contact-address-row" hidden><i class="fa-solid fa-location-dot" style="color: var(--color-gold);"></i> <span id="contact-address"></span></p>
-                <p id="contact-instagram-row" hidden><i class="fa-brands fa-instagram" style="color: var(--color-gold);"></i> <a id="contact-instagram" target="_blank" rel="noopener noreferrer"></a></p>
+                <p id="contact-address-row" hidden><i class="fa-solid fa-location-dot"></i> <span id="contact-address"></span></p>
+                <p id="contact-instagram-row" hidden><i class="fa-brands fa-instagram"></i> <a id="contact-instagram" target="_blank" rel="noopener noreferrer"></a></p>
             </div>
         </div>
         <div class="footer-bottom">
@@ -188,7 +204,7 @@
             if (type === "error") icon = "fa-circle-xmark";
             if (type === "info") icon = "fa-circle-info";
 
-            toast.innerHTML = '<div style="display: flex; align-items: center; gap: 10px;"><i class="fa-solid ' + icon + '"></i><span>' + message + '</span></div><button class="toast-close" onclick="this.parentElement.remove()"><i class="fa-solid fa-xmark"></i></button>';
+            toast.innerHTML = '<div style="display: flex; align-items: center; gap: 10px;"><i class="fa-solid ' + icon + '"></i><span>' + message + '</span></div><button type="button" class="toast-close" onclick="this.parentElement.remove()" aria-label="Cerrar notificación"><i class="fa-solid fa-xmark"></i></button>';
 
             container.appendChild(toast);
             setTimeout(function () { toast.classList.add("show"); }, 10);
@@ -265,7 +281,7 @@
                                 </div>
                             </div>
                             <p class="provider-desc" id="${descId}">${bio}</p>
-                            <button class="btn-readmore" onclick="toggleProviderDesc('${descId}', this)">Leer más <i class="fa-solid fa-chevron-down"></i></button>
+                            <button type="button" class="btn-readmore" onclick="toggleProviderDesc('${descId}', this)">Leer más <i class="fa-solid fa-chevron-down"></i></button>
                         </div>
                     `;
                 });

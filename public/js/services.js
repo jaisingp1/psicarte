@@ -124,8 +124,8 @@ function renderServicesSection() {
             gridContainer.innerHTML += `
                 <div class="service-card">
                     <div class="service-card-header">
+                        <div class="service-card-badges">${badgeHtml}</div>
                         <h4 class="service-card-title">${s.name}</h4>
-                        ${badgeHtml}
                     </div>
                     <div class="service-card-meta">
                         <span><i class="fa-solid fa-clock"></i> ${s.duration} minutos</span>
@@ -133,9 +133,9 @@ function renderServicesSection() {
                     </div>
                     <div class="service-card-price">
                         <span class="price-amount">$${Number(s.price).toLocaleString("es-CL")}</span>
-                        <span class="price-unit">Sesión</span>
+                        <span class="price-unit">/ sesión</span>
                     </div>
-                    <button class="btn-primary service-card-book" type="button" onclick="bookServiceFromCard('${provider.id}', '${s.id}')">Reservar este servicio</button>
+                    <button class="btn-primary service-card-book" type="button" onclick="bookServiceFromCard('${provider.id}', '${s.id}')">Reservar hora <i class="fa-solid fa-arrow-right"></i></button>
                 </div>
             `;
         });
@@ -287,6 +287,9 @@ function renderServicesOverviewSection() {
             <div class="service-area-icon"><i class="fa-solid ${a.icon || 'fa-brain'}"></i></div>
             <h3>${a.title}</h3>
             <p>${a.description}</p>
+            <button type="button" class="service-area-action" onclick="scrollToServicesCatalog()">
+                Explorar aranceles <i class="fa-solid fa-arrow-right"></i>
+            </button>
         </div>
     `).join('');
 
@@ -325,4 +328,11 @@ function changeOverviewCarouselPage(delta) {
 function goToOverviewCarouselPage(pageIndex) {
     overviewCarouselPage = pageIndex;
     renderServicesOverviewSection();
+}
+
+function scrollToServicesCatalog() {
+    const target = document.getElementById('services-catalog-anchor') || document.getElementById('servicios');
+    if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+    }
 }

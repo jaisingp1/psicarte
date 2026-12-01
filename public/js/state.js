@@ -47,15 +47,20 @@ let bookingState = {
 // Reschedule State
 let rescheduleState = {
     bookingId: null,
+    booking: null,
     providerId: null,
+    serviceId: null,
     serviceType: null,
     date: null,
     timeSlot: null,
     startTime: null,
     endTime: null,
     room: null,
+    roomId: null,
+    roomName: null,
     calendarYear: new Date().getFullYear(),
-    calendarMonth: new Date().getMonth()
+    calendarMonth: new Date().getMonth(),
+    monthAvailableDays: []
 };
 
 // Search method state

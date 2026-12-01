@@ -1,21 +1,6 @@
 // ----------------------------------------------------
-// RESCHEDULE FUNCTIONALITY
+// RESCHEDULE FUNCTIONALITY (uses global rescheduleState from state.js)
 // ----------------------------------------------------
-let rescheduleState = {
-    bookingId: null,
-    booking: null,
-    providerId: null,
-    serviceId: null,
-    date: null,
-    timeSlot: null,
-    startTime: null,
-    endTime: null,
-    roomId: null,
-    roomName: null,
-    calendarYear: new Date().getFullYear(),
-    calendarMonth: new Date().getMonth(),
-    monthAvailableDays: []
-};
 
 async function openRescheduleModal(bookingId) {
     const booking = state.bookings.find(b => b.id === bookingId);

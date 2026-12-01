@@ -1,80 +1,80 @@
-/* Google Fonts */
+/* Google Fonts: Outfit (modern geometric display) + Inter (UI/body) */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap');
 
 /* Color Palette Custom Properties */
 :root {
     /* Fonts */
-    --font-heading: 'Outfit', sans-serif;
-    --font-body: 'Inter', sans-serif;
+    --font-heading: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+    --font-body: 'Inter', system-ui, -apple-system, sans-serif;
 
     /* 1. Fondos y Textos Generales (Light Theme) */
-    --bg-primary: #FEFDF9;
-    --bg-secondary: #F7F1E2;
+    --bg-primary: #FAF7F0;
+    --bg-secondary: #F0E8D8;
     --text-primary: #001B40;
-    --text-secondary: #4A5568;
-    --color-accent: #782050;
-    --color-accent-text: #FEFDF9;
-    --color-border: #E2E8F0;
+    --text-secondary: #3F4654;
+    --color-accent: #7A1E47;
+    --color-accent-text: #FAF7F0;
+    --color-border: #E3DCC9;
     --color-navy: #001B40;
-    --color-gold: #D8A048;
-    --color-pomegranate: #782050;
+    --color-gold: #C8902F;
+    --color-pomegranate: #7A1E47;
 
     /* 2. Navegación y Pie de Página */
-    --header-bg: #FEFDF9;
-    --header-border: #E2E8F0;
+    --header-bg: #FAF7F0;
+    --header-border: #E3DCC9;
     --nav-link-color: #001B40;
-    --nav-link-accent: #782050;
+    --nav-link-accent: #7A1E47;
     --footer-bg: #001B40;
-    --footer-text: #FEFDF9;
+    --footer-text: #FAF7F0;
     --footer-accent: #D8A048;
     --footer-border: #2D4363;
 
     /* 3. Botones y Formularios */
-    --btn-primary-bg: #782050;
-    --btn-primary-text: #FEFDF9;
-    --btn-secondary-bg: #FEFDF9;
+    --btn-primary-bg: #7A1E47;
+    --btn-primary-text: #FAF7F0;
+    --btn-secondary-bg: #FAF7F0;
     --btn-secondary-text: #001B40;
-    --btn-secondary-border: #E2E8F0;
-    --btn-icon-bg: #FEFDF9;
+    --btn-secondary-border: #E3DCC9;
+    --btn-icon-bg: #FAF7F0;
     --btn-icon-text: #001B40;
-    --input-bg: #F7F1E2;
+    --input-bg: #F0E8D8;
     --input-text: #001B40;
-    --input-border: #E2E8F0;
-    --input-focus-border: #782050;
+    --input-border: #E3DCC9;
+    --input-focus-border: #7A1E47;
 
     /* 4. Tarjetas y Servicios */
     --bg-card: #FFFFFF;
-    --card-border: #E2E8F0;
-    --card-hover-border: #782050;
-    --service-price-color: #782050;
+    --card-border: #E3DCC9;
+    --card-hover-border: #7A1E47;
+    --service-price-color: #7A1E47;
     --color-online: #802850;
-    --color-online-text: #FEFDF9;
+    --color-online-text: #FAF7F0;
     --color-in-person: #B88028;
     --color-in-person-text: #001B40;
-    --filter-active-bg: #782050;
-    --filter-active-text: #FEFDF9;
+    --filter-active-bg: #7A1E47;
+    --filter-active-text: #FAF7F0;
 
     /* 5. Modales, Pop-ups y Banners */
     --modal-bg: #FFFFFF;
     --modal-text: #001B40;
-    --modal-border: #E2E8F0;
+    --modal-border: #E3DCC9;
     --modal-overlay-color: #001933;
-    --popup-title-color: #782050;
-    --banner-bg: #782050;
-    --banner-text: #FFF9F3;
+    --popup-title-color: #7A1E47;
+    --banner-bg: #7A1E47;
+    --banner-text: #FAF7F0;
 
     /* 6. Calendario y Agendamiento */
     --booking-widget-bg: #FFFFFF;
-    --step-active-bg: #782050;
-    --step-active-text: #FEFDF9;
-    --cal-cell-bg: #F7F1E2;
+    --step-active-bg: #7A1E47;
+    --step-active-text: #FAF7F0;
+    --cal-cell-bg: #F0E8D8;
     --cal-cell-text: #001B40;
-    --cal-selected-bg: #782050;
-    --cal-selected-text: #FEFDF9;
-    --slot-bg: #F7F1E2;
+    --cal-selected-bg: #7A1E47;
+    --cal-selected-text: #FAF7F0;
+    --slot-bg: #F0E8D8;
     --slot-text: #001B40;
-    --slot-selected-bg: #782050;
-    --slot-selected-text: #FEFDF9;
+    --slot-selected-bg: #7A1E47;
+    --slot-selected-text: #FAF7F0;
 
     /* 7. Estados, Alertas y Flotantes */
     --color-success: #2F855A;
@@ -87,44 +87,54 @@
     --whatsapp-text: #FFFFFF;
 
     /* Tokens Derivados Automáticos (Sin colores hardcodeados en componentes) */
-    --color-shadow: color-mix(in srgb, var(--color-navy) 8%, transparent);
-    --color-glass-bg: color-mix(in srgb, var(--header-bg) 92%, transparent);
+    --color-shadow: color-mix(in srgb, var(--color-navy) 10%, transparent);
+    --color-glass-bg: color-mix(in srgb, var(--header-bg) 88%, transparent);
     --color-glass-border: var(--header-border);
-    --modal-overlay-bg: color-mix(in srgb, var(--modal-overlay-color) 60%, transparent);
-    --color-accent-soft: color-mix(in srgb, var(--color-accent) 15%, transparent);
+    --modal-overlay-bg: color-mix(in srgb, var(--modal-overlay-color) 58%, transparent);
+    --color-accent-soft: color-mix(in srgb, var(--color-accent) 14%, transparent);
     --color-success-bg: color-mix(in srgb, var(--color-success) 15%, transparent);
     --color-warning-bg: color-mix(in srgb, var(--color-warning) 15%, transparent);
     --color-error-bg: color-mix(in srgb, var(--color-error) 15%, transparent);
     --color-info-bg: color-mix(in srgb, var(--color-info) 15%, transparent);
-    --whatsapp-shadow: color-mix(in srgb, var(--whatsapp-bg) 40%, transparent);
+    --whatsapp-shadow: color-mix(in srgb, var(--whatsapp-bg) 42%, transparent);
+    --surface-subtle: color-mix(in srgb, var(--bg-secondary) 55%, var(--bg-primary));
+    --surface-hover: color-mix(in srgb, var(--color-accent) 7%, var(--bg-card));
+    --border-subtle: color-mix(in srgb, var(--color-border) 70%, transparent);
+    --shadow-xs: 0 1px 2px var(--color-shadow);
+    --shadow-sm: 0 4px 14px -3px var(--color-shadow);
+    --shadow-md: 0 14px 32px -8px var(--color-shadow);
+    --shadow-lg: 0 26px 48px -14px var(--color-shadow);
 
     /* Layout Constants */
-    --radius-sm: 8px;
-    --radius-md: 12px;
-    --radius-lg: 20px;
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --radius-sm: 12px;
+    --radius-md: 18px;
+    --radius-lg: 26px;
+    --radius-pill: 9999px;
+    --container-max: 1200px;
+    --container-wide: 1320px;
+    --transition-smooth: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 [data-theme="dark"] {
     /* 1. Fondos y Textos Generales (Dark Theme) */
     --bg-primary: #031C32;
     --bg-secondary: #0A2542;
-    --text-primary: #FEFDF9;
+    --text-primary: #FAF7F0;
     --text-secondary: #CBD5E1;
     --color-accent: #D8A048;
     --color-accent-text: #001B40;
     --color-border: #1E3A5F;
     --color-navy: #001B40;
     --color-gold: #D8A048;
-    --color-pomegranate: #782050;
+    --color-pomegranate: #7A1E47;
 
     /* 2. Navegación y Pie de Página */
     --header-bg: #031C32;
     --header-border: #1E3A5F;
-    --nav-link-color: #FEFDF9;
+    --nav-link-color: #FAF7F0;
     --nav-link-accent: #D8A048;
     --footer-bg: #001B40;
-    --footer-text: #FEFDF9;
+    --footer-text: #FAF7F0;
     --footer-accent: #D8A048;
     --footer-border: #1E3A5F;
 
@@ -132,12 +142,12 @@
     --btn-primary-bg: #D8A048;
     --btn-primary-text: #001B40;
     --btn-secondary-bg: #0D2C4D;
-    --btn-secondary-text: #FEFDF9;
+    --btn-secondary-text: #FAF7F0;
     --btn-secondary-border: #1E3A5F;
     --btn-icon-bg: #0D2C4D;
-    --btn-icon-text: #FEFDF9;
+    --btn-icon-text: #FAF7F0;
     --input-bg: #0A2542;
-    --input-text: #FEFDF9;
+    --input-text: #FAF7F0;
     --input-border: #1E3A5F;
     --input-focus-border: #D8A048;
 
@@ -147,7 +157,7 @@
     --card-hover-border: #D8A048;
     --service-price-color: #D8A048;
     --color-online: #802850;
-    --color-online-text: #FEFDF9;
+    --color-online-text: #FAF7F0;
     --color-in-person: #D8A048;
     --color-in-person-text: #001B40;
     --filter-active-bg: #D8A048;
@@ -155,23 +165,23 @@
 
     /* 5. Modales, Pop-ups y Banners */
     --modal-bg: #0D2C4D;
-    --modal-text: #FEFDF9;
+    --modal-text: #FAF7F0;
     --modal-border: #1E3A5F;
     --modal-overlay-color: #000D1A;
     --popup-title-color: #D8A048;
-    --banner-bg: #782050;
-    --banner-text: #FFF9F3;
+    --banner-bg: #7A1E47;
+    --banner-text: #FAF7F0;
 
     /* 6. Calendario y Agendamiento */
     --booking-widget-bg: #0D2C4D;
     --step-active-bg: #D8A048;
     --step-active-text: #001B40;
     --cal-cell-bg: #0A2542;
-    --cal-cell-text: #FEFDF9;
+    --cal-cell-text: #FAF7F0;
     --cal-selected-bg: #D8A048;
     --cal-selected-text: #001B40;
     --slot-bg: #0A2542;
-    --slot-text: #FEFDF9;
+    --slot-text: #FAF7F0;
     --slot-selected-bg: #D8A048;
     --slot-selected-text: #001B40;
 
@@ -181,43 +191,67 @@
     --color-error: #FC8181;
     --color-info: #63B3ED;
     --toast-bg: #0D2C4D;
-    --toast-text: #FEFDF9;
+    --toast-text: #FAF7F0;
     --whatsapp-bg: #25D366;
     --whatsapp-text: #001B40;
 
     /* Tokens Derivados Automáticos */
-    --color-shadow: color-mix(in srgb, var(--modal-overlay-color) 35%, transparent);
-    --color-glass-bg: color-mix(in srgb, var(--header-bg) 92%, transparent);
+    --color-shadow: color-mix(in srgb, var(--modal-overlay-color) 38%, transparent);
+    --color-glass-bg: color-mix(in srgb, var(--header-bg) 88%, transparent);
     --color-glass-border: var(--header-border);
-    --modal-overlay-bg: color-mix(in srgb, var(--modal-overlay-color) 68%, transparent);
-    --color-accent-soft: color-mix(in srgb, var(--color-accent) 15%, transparent);
-    --color-success-bg: color-mix(in srgb, var(--color-success) 15%, transparent);
-    --color-warning-bg: color-mix(in srgb, var(--color-warning) 15%, transparent);
-    --color-error-bg: color-mix(in srgb, var(--color-error) 15%, transparent);
-    --color-info-bg: color-mix(in srgb, var(--color-info) 15%, transparent);
-    --whatsapp-shadow: color-mix(in srgb, var(--whatsapp-bg) 40%, transparent);
+    --modal-overlay-bg: color-mix(in srgb, var(--modal-overlay-color) 66%, transparent);
+    --color-accent-soft: color-mix(in srgb, var(--color-accent) 16%, transparent);
+    --color-success-bg: color-mix(in srgb, var(--color-success) 16%, transparent);
+    --color-warning-bg: color-mix(in srgb, var(--color-warning) 16%, transparent);
+    --color-error-bg: color-mix(in srgb, var(--color-error) 16%, transparent);
+    --color-info-bg: color-mix(in srgb, var(--color-info) 16%, transparent);
+    --whatsapp-shadow: color-mix(in srgb, var(--whatsapp-bg) 42%, transparent);
+    --surface-subtle: color-mix(in srgb, var(--bg-secondary) 55%, var(--bg-primary));
+    --surface-hover: color-mix(in srgb, var(--color-accent) 10%, var(--bg-card));
+    --border-subtle: color-mix(in srgb, var(--color-border) 70%, transparent);
+    --shadow-xs: 0 1px 2px var(--color-shadow);
+    --shadow-sm: 0 4px 14px -3px var(--color-shadow);
+    --shadow-md: 0 14px 32px -8px var(--color-shadow);
+    --shadow-lg: 0 26px 48px -14px var(--color-shadow);
 }
 
-/* Reset */
+/* Reset & Base Typography */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     background-color: var(--bg-primary);
     color: var(--text-primary);
     font-family: var(--font-body);
-    line-height: 1.6;
+    line-height: 1.68;
     overflow-x: hidden;
-    transition: var(--transition-smooth);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1, h2, h3 {
     font-family: var(--font-heading);
     font-weight: 600;
     color: var(--text-primary);
+    letter-spacing: -0.02em;
+    line-height: 1.18;
+}
+
+h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    line-height: 1.32;
 }
 
 a {
@@ -231,4 +265,18 @@ button {
     border: none;
     outline: none;
     transition: var(--transition-smooth);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }

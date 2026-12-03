@@ -35,5 +35,3 @@ extract_docx_to_md.ps1
 # OpenCode config (personal)
 opencode.json
 
-# Internal agent skills (not part of the app)
-.agents/
